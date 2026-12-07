@@ -13,7 +13,7 @@ export const FacilitySchema = z
     name: z.string().trim().min(1).max(80),
     region: z.string().trim().min(1).max(60),
     coldChainCapable: z.boolean(),
-    maxTransferDistanceKm: z.number().finite().min(1).max(2000),
+    maxTransferDistanceKm: z.number().min(1).max(2000),
   })
   .strict();
 
@@ -24,7 +24,7 @@ export const MedicineSchema = z
   .object({
     id: z.string().trim().min(1).max(40),
     name: z.string().trim().min(1).max(80),
-    unitCostUsd: z.number().finite().min(0).max(100_000),
+    unitCostUsd: z.number().min(0).max(100_000),
     coldChainRequired: z.boolean(),
     leadTimeDays: z.number().int().min(1).max(180),
     safetyBufferDays: z.number().int().min(1).max(60),
@@ -38,11 +38,8 @@ export const InventoryRowSchema = z
   .object({
     facilityId: z.string().trim().min(1).max(40),
     medicineId: z.string().trim().min(1).max(40),
-    currentStock: z.number().finite().min(0).max(1_000_000),
-    dailyConsumptionHistory: z
-      .array(z.number().finite().min(0).max(100_000))
-      .min(1)
-      .max(90),
+    currentStock: z.number().min(0).max(1_000_000),
+    dailyConsumptionHistory: z.array(z.number().min(0).max(100_000)).min(1).max(90),
     daysUntilExpiry: z.number().int().min(1).max(1825),
   })
   .strict();
@@ -54,7 +51,7 @@ export const TransportRouteSchema = z
   .object({
     fromFacilityId: z.string().trim().min(1).max(40),
     toFacilityId: z.string().trim().min(1).max(40),
-    distanceKm: z.number().finite().min(1).max(5000),
+    distanceKm: z.number().min(1).max(5000),
   })
   .strict();
 

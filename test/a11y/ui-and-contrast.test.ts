@@ -80,6 +80,29 @@ function loadHtmlIntoDocument(html: string): void {
   document.replaceChild(parsed.documentElement, document.documentElement);
 }
 
+function assertUniqueDisclosureLabels(): void {
+  const summaries = Array.from(document.querySelectorAll('details.calc-details summary'));
+  expect(summaries.length).toBeGreaterThan(0);
+  const labels = summaries.map((s) => s.getAttribute('aria-label'));
+  expect(labels.every((l) => typeof l === 'string' && l.length > 10)).toBe(true);
+  expect(new Set(labels).size).toBe(labels.length);
+}
+
+async function triggerInvalidSubmit(): Promise<void> {
+  const stockInput = document.querySelector('input[type="number"]');
+  if (stockInput instanceof HTMLInputElement) {
+    stockInput.value = '-5';
+    stockInput.dispatchEvent(new Event('change'));
+  }
+  const form = document.getElementById('supply-form');
+  form?.dispatchEvent(new Event('submit', { cancelable: true }));
+  await new Promise((r) => setTimeout(r, 20));
+  const errBanner = document.getElementById('error-summary');
+  expect(errBanner?.hidden).toBe(false);
+  expect(errBanner?.textContent).toContain('Current stock must be 0 or greater');
+  expect(document.activeElement?.id).toBe('error-summary');
+}
+
 describe('WCAG 2.2 AA Contrast Math & UI Accessibility', () => {
   it('verifies >= 4.5:1 text contrast and >= 3.0:1 UI border contrast in both themes', () => {
     const css = readFileSync(join(ROOT, 'public/css/tokens.css'), 'utf8');
@@ -113,7 +136,8 @@ describe('WCAG 2.2 AA Contrast Math & UI Accessibility', () => {
     expect(text).toContain('Smart Resource Redistribution');
     expect(text).toContain('Intelligent Procurement Planning');
     expect(text).toContain('AI Decision Intelligence');
-    expect(document.querySelectorAll('details.calc-details').length).toBeGreaterThan(0);
+    assertUniqueDisclosureLabels();
+    expect(document.activeElement?.id).toBe('kpi-heading');
 
     // Light theme axe check (color contrast is verified mathematically from CSS tokens above)
     const axeOpts = { rules: { 'color-contrast': { enabled: false } } };
@@ -129,18 +153,7 @@ describe('WCAG 2.2 AA Contrast Math & UI Accessibility', () => {
     const darkResults = await axe.run(document.documentElement, axeOpts);
     expect(darkResults.violations).toEqual([]);
 
-    // Trigger validation error state and verify role="alert"
-    const stockInput = document.querySelector('input[type="number"]');
-    if (stockInput instanceof HTMLInputElement) {
-      stockInput.value = '-5';
-      stockInput.dispatchEvent(new Event('change'));
-    }
-    const form = document.getElementById('supply-form');
-    form?.dispatchEvent(new Event('submit', { cancelable: true }));
-    await new Promise((r) => setTimeout(r, 20));
-    const errBanner = document.getElementById('error-summary');
-    expect(errBanner?.hidden).toBe(false);
-    expect(errBanner?.textContent).toContain('Current stock must be 0 or greater');
+    await triggerInvalidSubmit();
   });
 
   it('negative control: proves axe-core catches deliberately broken DOM', async () => {

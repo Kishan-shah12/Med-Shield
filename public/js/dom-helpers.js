@@ -62,13 +62,16 @@ export function createUrgencyBadge(urgency) {
 }
 
 /**
- * Creates an expandable "How this was calculated" disclosure element.
+ * Creates an expandable "How this was calculated" disclosure element with a unique aria-label.
  * @param {string} formulaText
+ * @param {string} contextLabel
  * @returns {HTMLElement}
  */
-export function createFormulaDetails(formulaText) {
+export function createFormulaDetails(formulaText, contextLabel) {
   const details = el('details', 'calc-details');
-  details.appendChild(el('summary', '', 'How this was calculated'));
+  const summary = el('summary', '', 'How this was calculated');
+  summary.setAttribute('aria-label', `How ${contextLabel} was calculated`);
+  details.appendChild(summary);
   details.appendChild(el('p', '', formulaText));
   return details;
 }

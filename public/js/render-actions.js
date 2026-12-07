@@ -20,7 +20,12 @@ export function renderRedistributionCards(container, transfers) {
     const body = `Transfer ${str(tx['unitsToTransfer'])} units (+${str(tx['daysOfCoverageGained'])} days coverage, ${str(tx['expirySavedUnits'])} expiry units saved, ${str(tx['distanceKm'])} km).`;
     card.appendChild(el('h3', '', title));
     card.appendChild(el('p', '', body));
-    card.appendChild(createFormulaDetails(str(tx['formulaExplanation'])));
+    card.appendChild(
+      createFormulaDetails(
+        str(tx['formulaExplanation']),
+        `${str(tx['medicineName'])} ${str(tx['sourceFacilityName'])} to ${str(tx['targetFacilityName'])} transfer`,
+      ),
+    );
     container.appendChild(card);
   }
 }
@@ -48,7 +53,12 @@ export function renderProcurementCards(container, orders) {
     const body = `Order ${str(po['orderQuantity'])} units ($${str(po['estimatedCostUsd'])}, ${str(po['leadTimeDays'])}-day lead time).`;
     card.appendChild(el('h3', '', title));
     card.appendChild(el('p', '', body));
-    card.appendChild(createFormulaDetails(str(po['formulaExplanation'])));
+    card.appendChild(
+      createFormulaDetails(
+        str(po['formulaExplanation']),
+        `${str(po['medicineName'])} ${str(po['facilityName'])} purchase order`,
+      ),
+    );
     container.appendChild(card);
   }
 }

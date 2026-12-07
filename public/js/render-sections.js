@@ -110,7 +110,12 @@ export function renderExpiryCards(container, forecasts) {
     const formula = `Current stock ${str(item['currentStock'])} minus projected consumption ${str(exp['projectedConsumedBeforeExpiry'])} over ${str(item['daysUntilExpiry'])} days before expiry.`;
     card.appendChild(el('h3', '', title));
     card.appendChild(el('p', '', body));
-    card.appendChild(createFormulaDetails(formula));
+    card.appendChild(
+      createFormulaDetails(
+        formula,
+        `${str(item['facilityName'])} ${str(item['medicineName'])} expiry`,
+      ),
+    );
     container.appendChild(card);
   }
 }

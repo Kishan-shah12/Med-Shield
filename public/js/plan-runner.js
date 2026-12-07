@@ -28,6 +28,8 @@ export function showErrors(banner, errors) {
   }
   banner.appendChild(list);
   banner.hidden = false;
+  banner.setAttribute('tabindex', '-1');
+  banner.focus();
 }
 
 /**
@@ -55,6 +57,7 @@ function renderPlanResults(doc, plan) {
     procEl,
     /** @type {readonly Record<string, unknown>[]} */ (plan['purchaseOrders']),
   );
+  doc.getElementById('kpi-heading')?.focus();
 }
 
 /**
