@@ -1,0 +1,20 @@
+# MedShield
+
+> AI-powered last-mile medicine supply intelligence platform preventing essential medicine stockouts and expiry waste before they happen.
+
+MedShield analyzes facility inventory records, daily consumption history, batch expiry dates, vendor lead times, and transport constraints to produce deterministic stockout forecasts, FEFO transfer proposals, procurement orders, and grounded AI decision briefings.
+
+## Core Capabilities
+
+- [Supply Scenario Simulator](/): Interactive simulator with built-in presets (Facilities A, B, C & Medicines X, Y, Z; Rural Clinic Outbreak; Cold-Chain Insulin Crunch).
+- [Predictive Stockout Intelligence](/#stockout-heading): Weighted daily burn rate, Days of Stock Remaining, safety stock threshold, and urgency classification.
+- [Medicine Expiry Intelligence](/#expiry-heading): At-risk expiring units and wastage risk value before local consumption.
+- [Smart Resource Redistribution](/#redistribution-heading): FEFO inter-facility transfer proposals respecting safety buffers, distance, and cold-chain constraints.
+- [Intelligent Procurement Planning](/#procurement-heading): Lead-time and safety-buffer purchase order recommendations.
+
+## API Endpoints
+
+- [Health Check](/api/health): Service health status (`GET`).
+- [Simulation Presets](/api/presets): Built-in realistic supply-chain scenarios (`GET`).
+- [Supply Plan](/api/supply-plan): Deterministic forecasting, redistribution, and procurement computation (`POST`).
+- [Decision Intelligence](/api/decision-intelligence): Grounded AI briefing with Number Firewall and deterministic fallback (`POST`).
