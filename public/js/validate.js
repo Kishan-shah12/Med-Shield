@@ -1,5 +1,5 @@
 /**
- * @file Runtime validation for API responses and user-edited simulation inputs.
+ * @file Runtime validation and type narrowing for API responses and simulation inputs.
  */
 
 /**
@@ -9,6 +9,24 @@
  */
 export function isRecord(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Returns a plain record or an empty object fallback without type assertions.
+ * @param {unknown} value
+ * @returns {Record<string, unknown>}
+ */
+export function asRecord(value) {
+  return isRecord(value) ? value : {};
+}
+
+/**
+ * Filters an unknown value into an array of plain records.
+ * @param {unknown} value
+ * @returns {Record<string, unknown>[]}
+ */
+export function asRecordArray(value) {
+  return Array.isArray(value) ? value.filter(isRecord) : [];
 }
 
 /**
@@ -26,14 +44,15 @@ export function isPresetsResponse(data) {
  * @returns {boolean}
  */
 export function isSupplyPlanResponse(data) {
-  if (!isRecord(data)) {
-    return false;
-  }
+  if (!isRecord(data)) return false;
   return (
     isRecord(data['summary']) &&
     Array.isArray(data['forecasts']) &&
+    data['forecasts'].every(isRecord) &&
     Array.isArray(data['transfers']) &&
-    Array.isArray(data['purchaseOrders'])
+    data['transfers'].every(isRecord) &&
+    Array.isArray(data['purchaseOrders']) &&
+    data['purchaseOrders'].every(isRecord)
   );
 }
 
@@ -43,9 +62,7 @@ export function isSupplyPlanResponse(data) {
  * @returns {boolean}
  */
 export function isDecisionBriefing(data) {
-  if (!isRecord(data)) {
-    return false;
-  }
+  if (!isRecord(data)) return false;
   return (
     typeof data['summary'] === 'string' &&
     typeof data['modelUsed'] === 'string' &&
@@ -64,9 +81,7 @@ export function validateInventoryInputs(inventory) {
   const errors = [];
   for (let i = 0; i < inventory.length; i += 1) {
     const row = inventory[i];
-    if (!row) {
-      continue;
-    }
+    if (!row) continue;
     const stock = Number(row['currentStock']);
     const expiry = Number(row['daysUntilExpiry']);
     if (!Number.isFinite(stock) || stock < 0) {

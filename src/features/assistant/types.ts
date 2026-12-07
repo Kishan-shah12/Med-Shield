@@ -1,6 +1,7 @@
 /**
- * @file Domain types and LLM port interface for AI Decision Intelligence.
+ * @file Domain types, Zod cache schema, and LLM port interface for AI Decision Intelligence.
  */
+import { z } from 'zod';
 import type { FacilityMedicineForecast } from '../forecasting/types';
 import type { PurchaseOrderRecommendation } from '../procurement/planner';
 import type { TransferProposal } from '../redistribution/types';
@@ -16,18 +17,25 @@ export interface SupplyPlanFactSheet {
 }
 
 /**
+ * Strict Zod schema used to validate cached DecisionBriefing entries before reuse.
+ */
+export const DecisionBriefingSchema = z
+  .object({
+    mode: z.enum(['llm', 'deterministic-fallback']),
+    modelUsed: z.string().min(1),
+    summary: z.string().min(1),
+    keyRisks: z.array(z.string()),
+    recommendedActions: z.array(z.string()),
+    firewallPassed: z.boolean(),
+    promptInjectionDetected: z.boolean(),
+    cached: z.boolean(),
+  })
+  .strict();
+
+/**
  * Structured AI Decision Intelligence response.
  */
-export interface DecisionBriefing {
-  readonly mode: 'llm' | 'deterministic-fallback';
-  readonly modelUsed: string;
-  readonly summary: string;
-  readonly keyRisks: readonly string[];
-  readonly recommendedActions: readonly string[];
-  readonly firewallPassed: boolean;
-  readonly promptInjectionDetected: boolean;
-  readonly cached: boolean;
-}
+export type DecisionBriefing = z.infer<typeof DecisionBriefingSchema>;
 
 /**
  * Port interface for pluggable LLM text generation adapters.

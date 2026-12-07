@@ -54,7 +54,12 @@ function assertThemeContrast(name: string, t: Record<string, string>): void {
     if (!val) throw new Error(`Missing CSS token ${key} in ${name}`);
     return val;
   };
+  expect(contrastRatio(req('text-primary'), req('bg-page'))).toBeGreaterThanOrEqual(4.5);
   expect(contrastRatio(req('text-primary'), req('bg-surface'))).toBeGreaterThanOrEqual(
+    4.5,
+  );
+  expect(contrastRatio(req('text-primary'), req('bg-muted'))).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(req('text-secondary'), req('bg-surface'))).toBeGreaterThanOrEqual(
     4.5,
   );
   expect(contrastRatio(req('text-secondary'), req('bg-muted'))).toBeGreaterThanOrEqual(
@@ -71,6 +76,7 @@ function assertThemeContrast(name: string, t: Record<string, string>): void {
   expect(contrastRatio(req('healthy-text'), req('healthy-bg'))).toBeGreaterThanOrEqual(
     4.5,
   );
+  expect(contrastRatio(req('border-ui'), req('bg-page'))).toBeGreaterThanOrEqual(3.0);
   expect(contrastRatio(req('border-ui'), req('bg-surface'))).toBeGreaterThanOrEqual(3.0);
   expect(contrastRatio(req('focus-ring'), req('bg-surface'))).toBeGreaterThanOrEqual(3.0);
 }
@@ -137,6 +143,12 @@ describe('WCAG 2.2 AA Contrast Math & UI Accessibility', () => {
     expect(text).toContain('Intelligent Procurement Planning');
     expect(text).toContain('AI Decision Intelligence');
     assertUniqueDisclosureLabels();
+    // Initial auto-load should NOT steal focus from top of page; user submit moves focus to #kpi-heading
+    expect(document.activeElement?.id).not.toBe('kpi-heading');
+    document
+      .getElementById('supply-form')
+      ?.dispatchEvent(new Event('submit', { cancelable: true }));
+    await new Promise((r) => setTimeout(r, 20));
     expect(document.activeElement?.id).toBe('kpi-heading');
 
     // Light theme axe check (color contrast is verified mathematically from CSS tokens above)

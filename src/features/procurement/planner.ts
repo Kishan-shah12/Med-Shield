@@ -2,7 +2,15 @@
  * @file Intelligent procurement planning: computes purchase orders for uncovered demand.
  */
 import type { FacilityMedicineForecast, UrgencyBand } from '../forecasting/types';
-import type { TransferProposal } from '../redistribution/types';
+
+/**
+ * Minimal incoming transfer interface required for procurement calculations.
+ */
+export interface IncomingTransfer {
+  readonly targetFacilityId: string;
+  readonly medicineId: string;
+  readonly unitsToTransfer: number;
+}
 
 /**
  * Actionable purchase order recommendation when redistribution cannot cover demand.
@@ -31,7 +39,7 @@ function round2(value: number): number {
 function sumIncoming(
   facilityId: string,
   medicineId: string,
-  transfers: readonly TransferProposal[],
+  transfers: readonly IncomingTransfer[],
 ): number {
   return transfers
     .filter((t) => t.targetFacilityId === facilityId && t.medicineId === medicineId)
@@ -40,7 +48,7 @@ function sumIncoming(
 
 function buildOrderForForecast(
   forecast: FacilityMedicineForecast,
-  transfers: readonly TransferProposal[],
+  transfers: readonly IncomingTransfer[],
 ): PurchaseOrderRecommendation | undefined {
   const incoming = sumIncoming(forecast.facilityId, forecast.medicineId, transfers);
   const leadDemand = Math.ceil(forecast.stockout.burnRatePerDay * forecast.leadTimeDays);
@@ -73,7 +81,7 @@ function buildOrderForForecast(
  */
 export function generateProcurementPlan(
   forecasts: readonly FacilityMedicineForecast[],
-  transfers: readonly TransferProposal[],
+  transfers: readonly IncomingTransfer[],
 ): readonly PurchaseOrderRecommendation[] {
   const orders: PurchaseOrderRecommendation[] = [];
   for (const forecast of forecasts) {

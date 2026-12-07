@@ -24,12 +24,8 @@ export function str(val, fallback = '') {
  */
 export function el(tag, className, text) {
   const node = document.createElement(tag);
-  if (className) {
-    node.className = className;
-  }
-  if (text !== undefined) {
-    node.textContent = text;
-  }
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
   return node;
 }
 
@@ -74,4 +70,26 @@ export function createFormulaDetails(formulaText, contextLabel) {
   details.appendChild(summary);
   details.appendChild(el('p', '', formulaText));
   return details;
+}
+
+/**
+ * Renders a list of recommendation cards with expandable calculation disclosures.
+ * @param {HTMLElement} container
+ * @param {readonly Record<string, unknown>[]} items
+ * @param {{ emptyText: string; mapCard: (item: Record<string, unknown>) => { title: string; body: string; formula: string; label: string } }} spec
+ */
+export function renderCardList(container, items, spec) {
+  clearNode(container);
+  if (items.length === 0) {
+    container.appendChild(el('p', '', spec.emptyText));
+    return;
+  }
+  for (const item of items) {
+    const info = spec.mapCard(item);
+    const card = el('article', 'card');
+    card.appendChild(el('h3', '', info.title));
+    card.appendChild(el('p', '', info.body));
+    card.appendChild(createFormulaDetails(info.formula, info.label));
+    container.appendChild(card);
+  }
 }

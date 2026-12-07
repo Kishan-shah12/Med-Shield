@@ -1,13 +1,8 @@
 /**
  * @file Renders KPI overview, stockout intelligence table, and expiry intelligence cards.
  */
-import {
-  clearNode,
-  createFormulaDetails,
-  createUrgencyBadge,
-  el,
-  str,
-} from './dom-helpers.js';
+import { clearNode, createUrgencyBadge, el, renderCardList, str } from './dom-helpers.js';
+import { asRecord } from './validate.js';
 
 /**
  * Renders top-level network readiness KPI cards.
@@ -36,7 +31,7 @@ export function renderKpis(container, summary) {
  * @returns {HTMLElement}
  */
 function createStockoutRow(row) {
-  const stockout = /** @type {Record<string, unknown>} */ (row['stockout']);
+  const stockout = asRecord(row['stockout']);
   const tr = el('tr');
   const facTh = el('th', '', str(row['facilityName']));
   facTh.setAttribute('scope', 'row');
@@ -93,29 +88,19 @@ export function renderStockoutTable(container, forecasts) {
  * @param {readonly Record<string, unknown>[]} forecasts
  */
 export function renderExpiryCards(container, forecasts) {
-  clearNode(container);
-  const atRisk = forecasts.filter((f) => {
-    const exp = /** @type {Record<string, unknown>} */ (f['expiry']);
-    return Boolean(exp['hasExpiryRisk']);
+  const atRisk = forecasts.filter((f) => Boolean(asRecord(f['expiry'])['hasExpiryRisk']));
+  renderCardList(container, atRisk, {
+    emptyText: 'No at-risk expiring stock detected.',
+    mapCard: (item) => {
+      const exp = asRecord(item['expiry']);
+      const fac = str(item['facilityName']);
+      const med = str(item['medicineName']);
+      return {
+        title: `${fac} — ${med}`,
+        body: `At-Risk Expiring Units: ${str(exp['atRiskExpiringUnits'])} (Wastage Risk: $${str(exp['wastageRiskUsd'])})`,
+        formula: `Current stock ${str(item['currentStock'])} minus projected consumption ${str(exp['projectedConsumedBeforeExpiry'])} over ${str(item['daysUntilExpiry'])} days before expiry.`,
+        label: `${fac} ${med} expiry`,
+      };
+    },
   });
-  if (atRisk.length === 0) {
-    container.appendChild(el('p', '', 'No at-risk expiring stock detected.'));
-    return;
-  }
-  for (const item of atRisk) {
-    const exp = /** @type {Record<string, unknown>} */ (item['expiry']);
-    const card = el('article', 'card');
-    const title = `${str(item['facilityName'])} — ${str(item['medicineName'])}`;
-    const body = `At-Risk Expiring Units: ${str(exp['atRiskExpiringUnits'])} (Wastage Risk: $${str(exp['wastageRiskUsd'])})`;
-    const formula = `Current stock ${str(item['currentStock'])} minus projected consumption ${str(exp['projectedConsumedBeforeExpiry'])} over ${str(item['daysUntilExpiry'])} days before expiry.`;
-    card.appendChild(el('h3', '', title));
-    card.appendChild(el('p', '', body));
-    card.appendChild(
-      createFormulaDetails(
-        formula,
-        `${str(item['facilityName'])} ${str(item['medicineName'])} expiry`,
-      ),
-    );
-    container.appendChild(card);
-  }
 }

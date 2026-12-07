@@ -16,5 +16,5 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src/**/*.ts", "api/**/*.ts", "public/js/**/*.js", "test/**/*.ts"]
+  "include": ["src/**/*.ts", "api/**/*.ts", "scripts/**/*.ts", "public/js/**/*.js", "test/**/*.ts"]
 }

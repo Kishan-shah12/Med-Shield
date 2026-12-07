@@ -9,7 +9,12 @@ import { withTimeout } from '../../lib/timeout';
 import { buildDeterministicBriefing } from './fallback';
 import { collectAllowedNumbers, verifyNumberFirewall } from './number-firewall';
 import { buildDecisionPrompt } from './prompt-builder';
-import type { DecisionBriefing, LlmPort, SupplyPlanFactSheet } from './types';
+import {
+  DecisionBriefingSchema,
+  type DecisionBriefing,
+  type LlmPort,
+  type SupplyPlanFactSheet,
+} from './types';
 
 /**
  * Dependencies injected into the Decision Intelligence service.
@@ -82,7 +87,10 @@ export async function generateDecisionIntelligence(
   const cacheKey = await computeContentKey(factSheet);
   const existing = deps.cache.get(cacheKey);
   if (existing) {
-    return { ...existing, cached: true };
+    const validated = DecisionBriefingSchema.safeParse(existing);
+    if (validated.success) {
+      return { ...validated.data, cached: true };
+    }
   }
   const briefing = await resolveBriefing(factSheet, deps);
   deps.cache.set(cacheKey, briefing);

@@ -8,7 +8,13 @@ import {
   renderRedistributionCards,
 } from './render-actions.js';
 import { renderExpiryCards, renderKpis, renderStockoutTable } from './render-sections.js';
-import { isDecisionBriefing, isRecord, isSupplyPlanResponse } from './validate.js';
+import {
+  asRecord,
+  asRecordArray,
+  isDecisionBriefing,
+  isRecord,
+  isSupplyPlanResponse,
+} from './validate.js';
 
 /**
  * Displays accessible validation or network errors in the role="alert" banner.
@@ -36,8 +42,9 @@ export function showErrors(banner, errors) {
  * Renders deterministic supply-plan sections into the DOM.
  * @param {Document} doc
  * @param {Record<string, unknown>} plan
+ * @param {boolean} moveFocus
  */
-function renderPlanResults(doc, plan) {
+function renderPlanResults(doc, plan, moveFocus) {
   const kpiEl = doc.getElementById('kpi-grid');
   const stockoutEl = doc.getElementById('stockout-container');
   const expiryEl = doc.getElementById('expiry-container');
@@ -45,19 +52,13 @@ function renderPlanResults(doc, plan) {
   const procEl = doc.getElementById('procurement-container');
   if (!kpiEl || !stockoutEl || !expiryEl || !redistrEl || !procEl) return;
 
-  const forecasts = /** @type {readonly Record<string, unknown>[]} */ (plan['forecasts']);
-  renderKpis(kpiEl, /** @type {Record<string, unknown>} */ (plan['summary']));
+  const forecasts = asRecordArray(plan['forecasts']);
+  renderKpis(kpiEl, asRecord(plan['summary']));
   renderStockoutTable(stockoutEl, forecasts);
   renderExpiryCards(expiryEl, forecasts);
-  renderRedistributionCards(
-    redistrEl,
-    /** @type {readonly Record<string, unknown>[]} */ (plan['transfers']),
-  );
-  renderProcurementCards(
-    procEl,
-    /** @type {readonly Record<string, unknown>[]} */ (plan['purchaseOrders']),
-  );
-  doc.getElementById('kpi-heading')?.focus();
+  renderRedistributionCards(redistrEl, asRecordArray(plan['transfers']));
+  renderProcurementCards(procEl, asRecordArray(plan['purchaseOrders']));
+  if (moveFocus) doc.getElementById('kpi-heading')?.focus();
 }
 
 /**
@@ -72,7 +73,8 @@ async function postJson(fetchFn, path, payload) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  const data = /** @type {unknown} */ (await res.json());
+  /** @type {unknown} */
+  const data = await res.json();
   return { ok: res.ok, data };
 }
 
@@ -107,23 +109,23 @@ function getRunnerElements(doc) {
  * Fetches supply-plan and AI decision-intelligence endpoints for the active dataset.
  * @param {Document} doc
  * @param {typeof fetch} fetchFn
- * @param {Record<string, unknown>} payload
+ * @param {{ payload: Record<string, unknown>; moveFocus?: boolean }} options
  */
-export async function executePlanFetch(doc, fetchFn, payload) {
+export async function executePlanFetch(doc, fetchFn, options) {
   const ui = getRunnerElements(doc);
   if (!ui) return;
 
   ui.runBtn.setAttribute('aria-disabled', 'true');
   ui.statusEl.textContent = 'Computing deterministic supply plan...';
   try {
-    const planRes = await postJson(fetchFn, '/api/supply-plan', payload);
+    const planRes = await postJson(fetchFn, '/api/supply-plan', options.payload);
     if (!planRes.ok || !isSupplyPlanResponse(planRes.data) || !isRecord(planRes.data)) {
       showErrors(ui.errorEl, ['Unable to compute supply plan from server.']);
       return;
     }
-    renderPlanResults(doc, planRes.data);
+    renderPlanResults(doc, planRes.data, Boolean(options.moveFocus));
     ui.statusEl.textContent = 'Supply plan ready. Generating AI Decision Intelligence...';
-    await fetchAiBriefing(ui.aiEl, fetchFn, payload);
+    await fetchAiBriefing(ui.aiEl, fetchFn, options.payload);
     ui.statusEl.textContent = 'Supply intelligence analysis complete.';
   } catch {
     showErrors(ui.errorEl, ['Network error while running supply intelligence.']);

@@ -17,6 +17,8 @@ import { renderExpiryCards } from '../../public/js/render-sections.js';
 import { renderInventoryEditor } from '../../public/js/simulator.js';
 import { initThemeToggle } from '../../public/js/theme.js';
 import {
+  asRecord,
+  asRecordArray,
   isDecisionBriefing,
   isPresetsResponse,
   isSupplyPlanResponse,
@@ -49,6 +51,8 @@ describe('Frontend Modules 100% Edge Coverage', () => {
     clearNode(box);
     expect(box.childNodes.length).toBe(0);
 
+    expect(asRecord(null)).toEqual({});
+    expect(asRecordArray(null)).toEqual([]);
     expect(isPresetsResponse(null)).toBe(false);
     expect(isSupplyPlanResponse(null)).toBe(false);
     expect(isDecisionBriefing(null)).toBe(false);
@@ -141,7 +145,9 @@ describe('Frontend Modules 100% Edge Coverage', () => {
   it('covers error, network failure, preset switching, and missing DOM guards in main/plan-runner', async () => {
     const emptyDoc = document.implementation.createHTMLDocument('empty');
     await initMedShield(emptyDoc, () => Promise.resolve(new Response('{}')));
-    await executePlanFetch(emptyDoc, () => Promise.resolve(new Response('{}')), {});
+    await executePlanFetch(emptyDoc, () => Promise.resolve(new Response('{}')), {
+      payload: {},
+    });
 
     loadAppDom();
     document.getElementById('kpi-grid')?.remove();
@@ -159,7 +165,7 @@ describe('Frontend Modules 100% Edge Coverage', () => {
             { status: 200 },
           ),
         ),
-      {},
+      { payload: {} },
     );
 
     loadAppDom();

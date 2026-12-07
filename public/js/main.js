@@ -5,7 +5,12 @@ import { el, str } from './dom-helpers.js';
 import { executePlanFetch, showErrors } from './plan-runner.js';
 import { renderInventoryEditor } from './simulator.js';
 import { initThemeToggle } from './theme.js';
-import { isPresetsResponse, isRecord, validateInventoryInputs } from './validate.js';
+import {
+  asRecordArray,
+  isPresetsResponse,
+  isRecord,
+  validateInventoryInputs,
+} from './validate.js';
 
 /**
  * Populates the preset select element from loaded preset records.
@@ -29,14 +34,10 @@ function populatePresetSelect(selectEl, presets) {
 async function loadPresets(fetchFn, errorEl) {
   try {
     const res = await fetchFn('/api/presets');
-    const json = /** @type {unknown} */ (await res.json());
-    if (
-      res.ok &&
-      isPresetsResponse(json) &&
-      isRecord(json) &&
-      Array.isArray(json['presets'])
-    ) {
-      return json['presets'].filter(isRecord);
+    /** @type {unknown} */
+    const json = await res.json();
+    if (res.ok && isPresetsResponse(json) && isRecord(json)) {
+      return asRecordArray(json['presets']);
     }
   } catch {
     showErrors(errorEl, ['Failed to load simulation presets.']);
@@ -84,12 +85,10 @@ function readNotesValue(doc) {
  * Runs client-side validation and submits the active dataset to the API.
  * @param {Document} doc
  * @param {typeof fetch} fetchFn
- * @param {{ dataset: Record<string, unknown>; errorEl: HTMLElement; statusEl: HTMLElement }} ctx
+ * @param {{ dataset: Record<string, unknown>; errorEl: HTMLElement; statusEl: HTMLElement; moveFocus: boolean }} ctx
  */
 async function submitActiveDataset(doc, fetchFn, ctx) {
-  const inventory = /** @type {readonly Record<string, unknown>[]} */ (
-    ctx.dataset['inventory']
-  );
+  const inventory = asRecordArray(ctx.dataset['inventory']);
   const errors = validateInventoryInputs(inventory);
   if (errors.length > 0) {
     showErrors(ctx.errorEl, errors);
@@ -98,10 +97,13 @@ async function submitActiveDataset(doc, fetchFn, ctx) {
   }
   showErrors(ctx.errorEl, []);
   await executePlanFetch(doc, fetchFn, {
-    facilities: ctx.dataset['facilities'],
-    medicines: ctx.dataset['medicines'],
-    inventory,
-    notes: readNotesValue(doc),
+    payload: {
+      facilities: ctx.dataset['facilities'],
+      medicines: ctx.dataset['medicines'],
+      inventory,
+      notes: readNotesValue(doc),
+    },
+    moveFocus: ctx.moveFocus,
   });
 }
 
@@ -115,27 +117,31 @@ async function submitActiveDataset(doc, fetchFn, ctx) {
 function wireSimulatorEvents(doc, fetchFn, ctx) {
   /** @type {Record<string, unknown> | null} */
   let active = ctx.presets[0] ? structuredClone(ctx.presets[0]) : null;
-  const run = (/** @type {Record<string, unknown>} */ ds) =>
+  const run = (
+    /** @type {Record<string, unknown>} */ ds,
+    /** @type {boolean} */ moveFocus,
+  ) =>
     submitActiveDataset(doc, fetchFn, {
       dataset: ds,
       errorEl: ctx.ui.errorEl,
       statusEl: ctx.ui.statusEl,
+      moveFocus,
     });
   ctx.ui.presetSelect.addEventListener('change', () => {
     const chosen = ctx.presets.find((p) => str(p['id']) === ctx.ui.presetSelect.value);
     if (chosen) {
       active = structuredClone(chosen);
       renderInventoryEditor(ctx.ui.editorEl, active);
-      void run(active);
+      void run(active, true);
     }
   });
   ctx.ui.form.addEventListener('submit', (ev) => {
     ev.preventDefault();
-    if (active) void run(active);
+    if (active) void run(active, true);
   });
   if (active) {
     renderInventoryEditor(ctx.ui.editorEl, active);
-    return run(active);
+    return run(active, false);
   }
   return Promise.resolve();
 }

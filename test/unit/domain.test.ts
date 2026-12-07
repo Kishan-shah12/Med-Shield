@@ -517,6 +517,18 @@ describe('AI Decision Intelligence & Number Firewall (Liskov Contract)', () => {
     });
     expect(res2.cached).toBe(true);
 
+    // Corrupt cache entry should be rejected by DecisionBriefingSchema and recomputed
+    const corruptKey = await computeContentKey(factSheet);
+    const corruptEntry = { ...res2 };
+    Reflect.set(corruptEntry, 'mode', 'corrupt');
+    cache.set(corruptKey, corruptEntry);
+    const res3 = await generateDecisionIntelligence(factSheet, {
+      llmAdapters: [groundedAdapter],
+      cache,
+      logger,
+    });
+    expect(res3.cached).toBe(false);
+
     const freshCache = createTtlCache<DecisionBriefing>(10, 60_000, clock);
     const failingAdapter: LlmPort = {
       modelName: 'failing-llm',

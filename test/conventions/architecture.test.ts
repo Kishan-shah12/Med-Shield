@@ -61,6 +61,12 @@ function checkFileImports(file: string): void {
     if (rel.startsWith('src/features/forecasting/')) {
       expect(targetRel.startsWith('src/features/inventory/')).toBe(false);
     }
+    if (rel.startsWith('src/features/redistribution/')) {
+      expect(targetRel.startsWith('src/features/procurement/')).toBe(false);
+    }
+    if (rel.startsWith('src/features/procurement/')) {
+      expect(targetRel.startsWith('src/features/redistribution/')).toBe(false);
+    }
   }
 }
 
