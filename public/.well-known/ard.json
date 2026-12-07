@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "name": "MedShield Supply Intelligence",
+  "description": "AI-powered last-mile medicine supply intelligence platform preventing essential medicine stockouts and expiry waste.",
+  "url": "https://medshield-chi.vercel.app",
+  "documentation": "/llms.txt",
+  "capabilities": [
+    "predictive-stockout-intelligence",
+    "medicine-expiry-intelligence",
+    "smart-resource-redistribution",
+    "intelligent-procurement-planning",
+    "ai-decision-intelligence"
+  ],
+  "endpoints": [
+    {
+      "path": "/api/health",
+      "method": "GET",
+      "description": "Service health check"
+    },
+    {
+      "path": "/api/presets",
+      "method": "GET",
+      "description": "Built-in realistic healthcare supply-chain presets"
+    },
+    {
+      "path": "/api/supply-plan",
+      "method": "POST",
+      "description": "Deterministic stockout, expiry, FEFO redistribution, and procurement computation"
+    },
+    {
+      "path": "/api/decision-intelligence",
+      "method": "POST",
+      "description": "Grounded AI decision briefing with Number Firewall and deterministic fallback"
+    }
+  ]
+}
