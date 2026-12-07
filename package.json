@@ -1,0 +1,36 @@
+{
+  "name": "medshield",
+  "version": "1.0.0",
+  "description": "AI-powered medicine supply intelligence platform to prevent last-mile stockouts and expiry waste.",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node --experimental-strip-types src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check \"src/**/*.ts\" \"public/**/*.{html,css,js}\" \"test/**/*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\" \"public/**/*.{html,css,js}\" \"test/**/*.ts\"",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:coverage"
+  },
+  "dependencies": {
+    "hono": "^4.7.4",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.13.10",
+    "@vitest/coverage-istanbul": "^3.0.9",
+    "axe-core": "^4.10.3",
+    "eslint": "^9.22.0",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^3.0.9"
+  }
+}

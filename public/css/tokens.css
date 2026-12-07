@@ -1,0 +1,51 @@
+/**
+ * Design tokens for MedShield Light and Dark WCAG 2.2 AA themes.
+ */
+:root,
+[data-theme='light'] {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --border-ui: #64748b;
+  --accent: #1d4ed8;
+  --accent-text: #ffffff;
+  --focus-ring: #1d4ed8;
+  --critical-bg: #fee2e2;
+  --critical-text: #991b1b;
+  --critical-border: #b91c1c;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --warning-border: #b45309;
+  --watch-bg: #dbeafe;
+  --watch-text: #1e40af;
+  --watch-border: #1d4ed8;
+  --healthy-bg: #dcfce7;
+  --healthy-text: #166534;
+  --healthy-border: #15803d;
+}
+
+[data-theme='dark'] {
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-muted: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-ui: #94a3b8;
+  --accent: #60a5fa;
+  --accent-text: #0b1120;
+  --focus-ring: #93c5fd;
+  --critical-bg: #450a0a;
+  --critical-text: #fecaca;
+  --critical-border: #f87171;
+  --warning-bg: #451a03;
+  --warning-text: #fde68a;
+  --warning-border: #fbbf24;
+  --watch-bg: #172554;
+  --watch-text: #bfdbfe;
+  --watch-border: #60a5fa;
+  --healthy-bg: #052e16;
+  --healthy-text: #bbf7d0;
+  --healthy-border: #4ade80;
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MedShield — Last-Mile Medicine Supply Intelligence</title>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"
+            />
+            <path d="M12 8v8M8 12h8" />
+          </svg>
+          <div>
+            <h1>MedShield Supply Intelligence</h1>
+            <p class="subtitle">
+              Preventing essential medicine stockouts and expiry waste before they happen
+            </p>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="btn" aria-pressed="false">
+          Dark Theme
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="container" tabindex="-1">
+      <section class="panel" aria-labelledby="sim-heading">
+        <h2 id="sim-heading">Supply Scenario Simulator</h2>
+        <form id="supply-form" novalidate>
+          <fieldset class="card">
+            <legend>Scenario Preset &amp; Operator Notes</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="preset-select">Simulation Preset</label>
+                <select id="preset-select" name="preset"></select>
+              </div>
+              <div class="field">
+                <label for="operator-notes">Operator Notes (optional)</label>
+                <input
+                  id="operator-notes"
+                  name="notes"
+                  type="text"
+                  maxlength="400"
+                  placeholder="e.g., Monsoon road closure on North route"
+                />
+              </div>
+              <button id="run-plan-btn" type="submit" class="btn btn-primary">
+                Run Supply Intelligence
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="card mt-1">
+            <legend>Facility Inventory Parameters (Editable)</legend>
+            <div id="inventory-editor" class="table-wrap"></div>
+          </fieldset>
+        </form>
+
+        <div id="error-summary" class="error-banner" role="alert" hidden></div>
+        <p id="status-region" class="status-line" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="kpi-heading">
+        <h2 id="kpi-heading">Network Readiness Overview</h2>
+        <div id="kpi-grid" class="kpi-grid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="stockout-heading">
+        <h2 id="stockout-heading">Predictive Stockout Intelligence</h2>
+        <div id="stockout-container" class="table-wrap"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="expiry-heading">
+        <h2 id="expiry-heading">Medicine Expiry Intelligence</h2>
+        <div id="expiry-container" class="card-grid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="redistribution-heading">
+        <h2 id="redistribution-heading">Smart Resource Redistribution</h2>
+        <div id="redistribution-container" class="card-grid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="procurement-heading">
+        <h2 id="procurement-heading">Intelligent Procurement Planning</h2>
+        <div id="procurement-container" class="card-grid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="ai-heading">
+        <h2 id="ai-heading">AI Decision Intelligence</h2>
+        <div id="ai-container" class="card" aria-live="polite">
+          <p>Run Supply Intelligence to generate an explanation and action briefing.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
