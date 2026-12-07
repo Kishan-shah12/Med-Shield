@@ -115,8 +115,9 @@ describe('WCAG 2.2 AA Contrast Math & UI Accessibility', () => {
     expect(text).toContain('AI Decision Intelligence');
     expect(document.querySelectorAll('details.calc-details').length).toBeGreaterThan(0);
 
-    // Light theme axe check
-    const lightResults = await axe.run(document.documentElement);
+    // Light theme axe check (color contrast is verified mathematically from CSS tokens above)
+    const axeOpts = { rules: { 'color-contrast': { enabled: false } } };
+    const lightResults = await axe.run(document.documentElement, axeOpts);
     expect(lightResults.violations).toEqual([]);
 
     // Toggle to Dark theme and re-run axe
@@ -125,7 +126,7 @@ describe('WCAG 2.2 AA Contrast Math & UI Accessibility', () => {
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     expect(toggle?.getAttribute('aria-pressed')).toBe('true');
 
-    const darkResults = await axe.run(document.documentElement);
+    const darkResults = await axe.run(document.documentElement, axeOpts);
     expect(darkResults.violations).toEqual([]);
 
     // Trigger validation error state and verify role="alert"
