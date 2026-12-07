@@ -1,5 +1,6 @@
 /**
  * @file Vitest configuration with mandatory 100% Istanbul coverage thresholds.
+ * @author Kishan Sah (Owner)
  */
 import { defineConfig } from 'vitest/config';
 

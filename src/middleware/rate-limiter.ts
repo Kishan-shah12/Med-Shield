@@ -1,5 +1,6 @@
 /**
  * @file In-memory per-client fixed-window rate limiter middleware.
+ * @author Kishan Sah (Owner)
  */
 import type { MiddlewareHandler } from 'hono';
 import type { Clock } from '../lib/clock';

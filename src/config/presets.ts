@@ -1,5 +1,6 @@
 /**
  * @file Registry of built-in simulation presets.
+ * @author Kishan Sah (Owner)
  */
 import { BRIEF_PRESET } from './preset-brief';
 import { COLD_CHAIN_PRESET, RURAL_OUTBREAK_PRESET } from './preset-scenarios';

@@ -1,5 +1,6 @@
 /**
  * @file AbortSignal-based deadline enforcement for asynchronous operations.
+ * @author Kishan Sah (Owner)
  */
 
 /**

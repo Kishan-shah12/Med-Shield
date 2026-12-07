@@ -1,5 +1,6 @@
 /**
  * @file Pure helper functions for FEFO donor/recipient sorting and transport feasibility.
+ * @author Kishan Sah (Owner)
  */
 import { SUPPLY_DEFAULTS } from '../../config/constants';
 import type { FacilityMedicineForecast } from '../forecasting/types';

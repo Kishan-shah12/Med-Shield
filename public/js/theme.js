@@ -1,5 +1,6 @@
 /**
  * @file Theme persistence and accessible aria-pressed toggle controller.
+ * @author Kishan Sah (Owner)
  */
 
 /**

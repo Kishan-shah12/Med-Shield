@@ -1,5 +1,6 @@
 /**
  * @file Safe DOM element builders using textContent and createElement (zero innerHTML).
+ * @author Kishan Sah (Owner)
  */
 
 /**

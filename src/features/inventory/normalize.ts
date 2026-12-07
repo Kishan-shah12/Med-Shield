@@ -1,5 +1,6 @@
 /**
  * @file Referential integrity checks and indexed lookup normalization for inventory data.
+ * @author Kishan Sah (Owner)
  */
 import type {
   Facility,

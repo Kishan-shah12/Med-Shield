@@ -1,5 +1,6 @@
 /**
  * @file Domain types for stockout prediction and expiry intelligence.
+ * @author Kishan Sah (Owner)
  */
 
 /**

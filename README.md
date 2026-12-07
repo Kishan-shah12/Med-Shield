@@ -111,3 +111,10 @@ This runs `typecheck`, `lint`, `format:check`, and `test:coverage` (100% stateme
 - [TESTING.md](./TESTING.md) — Hermetic domain math, Liskov contracts, route refusals, and 100% coverage
 - [ACCESSIBILITY.md](./ACCESSIBILITY.md) — WCAG 2.2 AA contrast math, `axe-core` suite, keyboard & screen-reader support
 - [PROBLEM_ALIGNMENT.md](./PROBLEM_ALIGNMENT.md) — Full requirements traceability matrix
+
+---
+
+## 👤 Author & Owner
+
+- **Owner & Author:** **Kishan Sah**
+- **Repository:** [Kishan-shah12/Med-Shield](https://github.com/Kishan-shah12/Med-Shield)

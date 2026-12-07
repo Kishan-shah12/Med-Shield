@@ -1,5 +1,6 @@
 /**
  * @file Intelligent procurement planning: computes purchase orders for uncovered demand.
+ * @author Kishan Sah (Owner)
  */
 import type { FacilityMedicineForecast, UrgencyBand } from '../forecasting/types';
 

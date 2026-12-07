@@ -1,5 +1,6 @@
 /**
  * @file ESLint flat configuration enforcing strict TypeScript, complexity, and security rules.
+ * @author Kishan Sah (Owner)
  */
 import { defineConfig } from 'eslint/config';
 import js from '@eslint/js';

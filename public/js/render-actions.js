@@ -1,5 +1,6 @@
 /**
  * @file Renders Smart Resource Redistribution, Procurement Planning, and AI Decision panels.
+ * @author Kishan Sah (Owner)
  */
 import { clearNode, el, renderCardList, str } from './dom-helpers.js';
 

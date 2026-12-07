@@ -1,5 +1,6 @@
 /**
  * @file Main MedShield frontend controller wiring presets, simulator, and API calls.
+ * @author Kishan Sah (Owner)
  */
 import { el, str } from './dom-helpers.js';
 import { executePlanFetch, showErrors } from './plan-runner.js';

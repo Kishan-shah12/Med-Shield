@@ -1,5 +1,6 @@
 /**
  * @file Structured JSON logger with automatic secret-field redaction.
+ * @author Kishan Sah (Owner)
  */
 
 const SENSITIVE_KEYS = new Set([

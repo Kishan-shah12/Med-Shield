@@ -1,5 +1,6 @@
 /**
  * @file Global Hono error handler returning sanitized 500 JSON responses.
+ * @author Kishan Sah (Owner)
  */
 import type { ErrorHandler } from 'hono';
 import type { Logger } from '../lib/logger';

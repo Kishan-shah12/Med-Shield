@@ -1,5 +1,6 @@
 /**
  * @file Number Firewall ensuring AI narratives never invent or alter deterministic numbers.
+ * @author Kishan Sah (Owner)
  */
 import type { SupplyPlanFactSheet } from './types';
 

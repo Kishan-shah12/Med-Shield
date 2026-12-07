@@ -1,5 +1,6 @@
 /**
  * @file Hardened HTTP security headers and API no-store cache middleware.
+ * @author Kishan Sah (Owner)
  */
 import type { MiddlewareHandler } from 'hono';
 import { SECURITY_HEADERS } from '../config/constants';

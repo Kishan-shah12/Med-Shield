@@ -1,5 +1,6 @@
 /**
  * @file Application-wide constants, thresholds, operational limits, and security headers.
+ * @author Kishan Sah (Owner)
  */
 
 /**

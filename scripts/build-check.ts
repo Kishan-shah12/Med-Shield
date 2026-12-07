@@ -1,5 +1,6 @@
 /**
  * @file Build verification script measuring raw and gzip-9 public asset sizes.
+ * @author Kishan Sah (Owner)
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';

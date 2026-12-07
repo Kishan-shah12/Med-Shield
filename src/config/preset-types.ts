@@ -1,5 +1,6 @@
 /**
  * @file Shared TypeScript interfaces for simulation scenario presets.
+ * @author Kishan Sah (Owner)
  */
 
 /**

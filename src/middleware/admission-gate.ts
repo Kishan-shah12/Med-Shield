@@ -1,5 +1,6 @@
 /**
  * @file Chain-of-Responsibility Admission Gate for POST /api/* routes.
+ * @author Kishan Sah (Owner)
  */
 import type { Context, MiddlewareHandler } from 'hono';
 import { LIMITS } from '../config/constants';

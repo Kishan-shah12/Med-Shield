@@ -1,5 +1,6 @@
 /**
  * @file Runtime validation and type narrowing for API responses and simulation inputs.
+ * @author Kishan Sah (Owner)
  */
 
 /**

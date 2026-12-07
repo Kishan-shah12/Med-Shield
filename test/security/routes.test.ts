@@ -1,5 +1,6 @@
 /**
  * @file Route, Admission Gate, rate-limiter, and error-handler security tests.
+ * @author Kishan Sah (Owner)
  */
 import { describe, expect, it } from 'vitest';
 import edgeHandler from '../../api/index';

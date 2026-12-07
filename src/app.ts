@@ -1,5 +1,6 @@
 /**
  * @file Hono application wiring routes, security middleware, and dependency injection.
+ * @author Kishan Sah (Owner)
  */
 import { Hono } from 'hono';
 import { LIMITS } from './config/constants';

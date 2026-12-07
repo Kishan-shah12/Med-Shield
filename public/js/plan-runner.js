@@ -1,5 +1,6 @@
 /**
  * @file Executes supply-plan and AI decision-intelligence fetches and renders results.
+ * @author Kishan Sah (Owner)
  */
 import { clearNode, el } from './dom-helpers.js';
 import {

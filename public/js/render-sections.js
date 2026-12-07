@@ -1,5 +1,6 @@
 /**
  * @file Renders KPI overview, stockout intelligence table, and expiry intelligence cards.
+ * @author Kishan Sah (Owner)
  */
 import { clearNode, createUrgencyBadge, el, renderCardList, str } from './dom-helpers.js';
 import { asRecord } from './validate.js';

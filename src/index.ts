@@ -1,5 +1,6 @@
 /**
  * @file Local Node.js HTTP server composition root serving API routes and static assets.
+ * @author Kishan Sah (Owner)
  */
 import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage } from 'node:http';

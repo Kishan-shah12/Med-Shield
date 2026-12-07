@@ -1,5 +1,6 @@
 /**
  * @file Deterministic clock port and implementations for time-based calculations.
+ * @author Kishan Sah (Owner)
  */
 
 /**

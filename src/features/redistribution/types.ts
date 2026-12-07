@@ -1,5 +1,6 @@
 /**
  * @file Domain types for smart resource redistribution proposals.
+ * @author Kishan Sah (Owner)
  */
 
 /**

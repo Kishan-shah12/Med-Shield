@@ -1,5 +1,6 @@
 /**
  * @file Canonical SHA-256 content-key hashing using Web Crypto.
+ * @author Kishan Sah (Owner)
  */
 
 function canonicalize(value: unknown): unknown {

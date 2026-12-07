@@ -1,6 +1,7 @@
 /**
  * @vitest-environment jsdom
  * @file WCAG 2.2 AA automated contrast math, jsdom UI, and axe-core accessibility tests.
+ * @author Kishan Sah (Owner)
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

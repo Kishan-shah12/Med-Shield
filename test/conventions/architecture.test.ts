@@ -1,5 +1,6 @@
 /**
  * @file Automated convention tests for JSDoc headers, exports, layer hierarchy, and asset budget.
+ * @author Kishan Sah (Owner)
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';

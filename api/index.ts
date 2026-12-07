@@ -1,5 +1,6 @@
 /**
  * @file Edge / Web Fetch API composition root for Vercel Edge Runtime.
+ * @author Kishan Sah (Owner)
  */
 import { createApp } from '../src/app';
 

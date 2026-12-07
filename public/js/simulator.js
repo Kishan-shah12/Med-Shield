@@ -1,5 +1,6 @@
 /**
  * @file Interactive facility-medicine inventory editor for what-if simulations.
+ * @author Kishan Sah (Owner)
  */
 import { clearNode, el, str } from './dom-helpers.js';
 

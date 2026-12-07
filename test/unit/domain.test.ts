@@ -1,5 +1,6 @@
 /**
  * @file Hermetic unit tests for deterministic supply-chain engines, utilities, and AI firewall.
+ * @author Kishan Sah (Owner)
  */
 import { describe, expect, it } from 'vitest';
 import { getSimulationPresets } from '../../src/config/presets';

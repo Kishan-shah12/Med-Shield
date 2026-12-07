@@ -1,5 +1,6 @@
 /**
  * @file Deterministic stockout prediction: weighted burn rate, DoS, safety stock, and urgency.
+ * @author Kishan Sah (Owner)
  */
 import { SUPPLY_DEFAULTS, URGENCY_THRESHOLDS } from '../../config/constants';
 import type { Clock } from '../../lib/clock';

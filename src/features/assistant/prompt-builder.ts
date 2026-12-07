@@ -1,5 +1,6 @@
 /**
  * @file Prompt builder with XML delimiter isolation and injection screening.
+ * @author Kishan Sah (Owner)
  */
 import { LIMITS } from '../../config/constants';
 import { detectPromptInjection, wrapUntrustedXml } from '../../lib/prompt-guard';

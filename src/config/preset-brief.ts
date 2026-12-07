@@ -1,5 +1,6 @@
 /**
  * @file Default 3-facility, 3-medicine baseline preset matching the problem brief.
+ * @author Kishan Sah (Owner)
  */
 import type { PresetInventoryRow, SimulationPreset } from './preset-types';
 

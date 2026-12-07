@@ -1,6 +1,7 @@
 /**
  * @vitest-environment jsdom
  * @file Comprehensive jsdom unit tests for frontend ES modules and edge branches.
+ * @author Kishan Sah (Owner)
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

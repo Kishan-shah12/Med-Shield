@@ -1,5 +1,6 @@
 /**
  * @file Bounded in-memory TTL cache for content-addressed results.
+ * @author Kishan Sah (Owner)
  */
 import type { Clock } from './clock';
 

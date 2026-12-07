@@ -1,5 +1,6 @@
 /**
  * @file Deterministic supply-plan orchestrator combining forecasting, redistribution, and procurement.
+ * @author Kishan Sah (Owner)
  */
 import type { Clock } from './lib/clock';
 import { forecastInventoryItem } from './features/forecasting/expiry';

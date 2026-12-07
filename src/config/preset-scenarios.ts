@@ -1,5 +1,6 @@
 /**
  * @file Additional realistic last-mile healthcare simulation presets.
+ * @author Kishan Sah (Owner)
  */
 import type { PresetInventoryRow, SimulationPreset } from './preset-types';
 

@@ -1,5 +1,6 @@
 /**
  * @file Deterministic rule-based Decision Intelligence fallback explainer.
+ * @author Kishan Sah (Owner)
  */
 import type { DecisionBriefing, SupplyPlanFactSheet } from './types';
 

@@ -1,5 +1,6 @@
 /**
  * @file FEFO smart resource redistribution matcher respecting safety buffers and transport limits.
+ * @author Kishan Sah (Owner)
  */
 import type { FacilityMedicineForecast } from '../forecasting/types';
 import type { ValidatedSupplyDataset } from '../inventory/normalize';

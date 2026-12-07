@@ -1,5 +1,6 @@
 /**
  * @file Deterministic medicine expiry intelligence: at-risk expiring units and wastage value.
+ * @author Kishan Sah (Owner)
  */
 import type { Clock } from '../../lib/clock';
 import type { ExpiryAnalysis, FacilityMedicineForecast, ForecastInput } from './types';

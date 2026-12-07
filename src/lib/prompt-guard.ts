@@ -1,5 +1,6 @@
 /**
  * @file Prompt-injection detection and XML delimiter wrapping for untrusted text.
+ * @author Kishan Sah (Owner)
  */
 
 const INJECTION_PATTERNS: readonly RegExp[] = [
