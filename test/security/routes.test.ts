@@ -2,7 +2,7 @@
  * @file Route, Admission Gate, rate-limiter, and error-handler security tests.
  */
 import { describe, expect, it } from 'vitest';
-import edgeApp from '../../api/index';
+import edgeHandler from '../../api/index';
 import { createApp } from '../../src/app';
 import { getSimulationPresets } from '../../src/config/presets';
 import { createFixedClock } from '../../src/lib/clock';
@@ -40,7 +40,7 @@ describe('HTTP Routes, Security Headers & Admission Gate', () => {
     const presets = await app.fetch(new Request('http://localhost/api/presets'));
     expect(presets.status).toBe(200);
 
-    const edgeHealth = await edgeApp.fetch(new Request('http://localhost/api/health'));
+    const edgeHealth = await edgeHandler(new Request('http://localhost/api/health'));
     expect(edgeHealth.status).toBe(200);
 
     const missing = await app.fetch(new Request('http://localhost/api/does-not-exist'));

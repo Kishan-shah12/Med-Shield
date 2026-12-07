@@ -1,5 +1,5 @@
 /**
- * @file Edge / Web Fetch API composition root for Vercel Edge and Cloudflare Workers.
+ * @file Edge / Web Fetch API composition root for Vercel Edge Runtime.
  */
 import { createApp } from '../src/app';
 
@@ -13,6 +13,8 @@ export const config = {
 const app = createApp();
 
 /**
- * Standard Web Fetch API handler exported for edge runtimes.
+ * Standard Web Fetch API handler function invoked by Vercel Edge Runtime.
  */
-export default app;
+export default function handler(request: Request): Response | Promise<Response> {
+  return app.fetch(request);
+}
