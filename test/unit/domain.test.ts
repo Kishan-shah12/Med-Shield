@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { getSimulationPresets } from '../../src/config/presets';
 import { buildDeterministicBriefing } from '../../src/features/assistant/fallback';
+import { createGeminiAdapter } from '../../src/features/assistant/gemini-adapter';
 import {
   collectAllowedNumbers,
   verifyNumberFirewall,
@@ -548,5 +549,33 @@ describe('AI Decision Intelligence & Number Firewall (Liskov Contract)', () => {
       false,
     );
     expect(healthyBrief.summary).toContain('healthy');
+
+    // Gemini LlmPort adapter contract tests (hermetic mocked fetch)
+    const ac = new AbortController();
+    const okGemini = createGeminiAdapter('test-key', () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            candidates: [{ content: { parts: [{ text: 'Facility A has 5 units.' }] } }],
+          }),
+          { status: 200 },
+        ),
+      ),
+    );
+    expect(await okGemini.generate('prompt', ac.signal)).toBe('Facility A has 5 units.');
+
+    const errGemini = createGeminiAdapter('test-key', () =>
+      Promise.resolve(new Response('{}', { status: 503 })),
+    );
+    await expect(errGemini.generate('prompt', ac.signal)).rejects.toThrow('503');
+
+    for (const badPayload of [null, {}, { candidates: [{ content: { parts: [{}] } }] }]) {
+      const emptyGemini = createGeminiAdapter('test-key', () =>
+        Promise.resolve(new Response(JSON.stringify(badPayload), { status: 200 })),
+      );
+      await expect(emptyGemini.generate('prompt', ac.signal)).rejects.toThrow(
+        'empty text',
+      );
+    }
   });
 });

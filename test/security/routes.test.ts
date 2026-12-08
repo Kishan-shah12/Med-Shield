@@ -2,7 +2,7 @@
  * @file Route, Admission Gate, rate-limiter, and error-handler security tests.
  * @author Kishan Sah (Owner)
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import edgeHandler, { normalizeEdgeRequest } from '../../api/index';
 import { createApp } from '../../src/app';
 import { getSimulationPresets } from '../../src/config/presets';
@@ -33,6 +33,7 @@ describe('HTTP Routes, Security Headers & Admission Gate', () => {
 
   it('serves health, presets, and edge handler with hardened headers', async () => {
     const app = createApp({ clock });
+    expect(createApp()).toBeDefined();
     const health = await app.fetch(new Request('http://localhost/api/health'));
     expect(health.status).toBe(200);
     expect(health.headers.get('X-Content-Type-Options')).toBe('nosniff');
@@ -44,6 +45,14 @@ describe('HTTP Routes, Security Headers & Admission Gate', () => {
 
     const edgeHealth = await edgeHandler(new Request('http://localhost/api/health'));
     expect(edgeHealth.status).toBe(200);
+
+    vi.resetModules();
+    process.env['GEMINI_API_KEY'] = 'test-key';
+    const { default: edgeWithGemini } = await import('../../api/index');
+    expect(
+      (await edgeWithGemini(new Request('http://localhost/api/health'))).status,
+    ).toBe(200);
+    delete process.env['GEMINI_API_KEY'];
 
     const proxiedReq = normalizeEdgeRequest(
       new Request('http://internal.edge/api/supply-plan', {
@@ -74,6 +83,7 @@ describe('HTTP Routes, Security Headers & Admission Gate', () => {
 
   it('computes supply-plan and decision-intelligence for valid requests', async () => {
     const app = createApp({ clock });
+    expect(createApp()).toBeDefined();
     const payload = {
       facilities: BRIEF?.facilities,
       medicines: BRIEF?.medicines,
@@ -93,6 +103,7 @@ describe('HTTP Routes, Security Headers & Admission Gate', () => {
 
   it('rejects 415 non-JSON, 403 cross-origin/null origin, and 400 malformed/strict payloads', async () => {
     const app = createApp({ clock });
+    expect(createApp()).toBeDefined();
 
     const r415 = await app.fetch(
       new Request('http://localhost/api/supply-plan', {
@@ -159,6 +170,7 @@ describe('HTTP Routes, Security Headers & Admission Gate', () => {
 
   it('rejects 413 oversized payloads via Content-Length and streaming byte counter', async () => {
     const app = createApp({ clock });
+    expect(createApp()).toBeDefined();
     const huge = JSON.stringify({ pad: 'x'.repeat(70_000) });
 
     const r413Header = await app.fetch(

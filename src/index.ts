@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage } from 'node:http';
 import { extname, resolve } from 'node:path';
 import { createApp } from './app';
+import { createGeminiAdapter } from './features/assistant/gemini-adapter';
 import { logger } from './lib/logger';
 
 const MIME_TYPES: Readonly<Record<string, string>> = {
@@ -19,7 +20,10 @@ const MIME_TYPES: Readonly<Record<string, string>> = {
 };
 
 const PUBLIC_DIR = resolve(import.meta.dirname, '..', 'public');
-const app = createApp();
+const geminiKey = process.env['GEMINI_API_KEY'];
+const app = createApp({
+  llmAdapters: geminiKey ? [createGeminiAdapter(geminiKey)] : [],
+});
 
 async function serveStatic(pathname: string): Promise<Response> {
   const safeRel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');

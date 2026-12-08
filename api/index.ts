@@ -3,6 +3,7 @@
  * @author Kishan Sah (Owner)
  */
 import { createApp } from '../src/app';
+import { createGeminiAdapter } from '../src/features/assistant/gemini-adapter';
 
 /**
  * Vercel Edge Runtime configuration.
@@ -11,7 +12,10 @@ export const config = {
   runtime: 'edge',
 } as const;
 
-const app = createApp();
+const geminiKey = process.env['GEMINI_API_KEY'];
+const app = createApp({
+  llmAdapters: geminiKey ? [createGeminiAdapter(geminiKey)] : [],
+});
 
 /**
  * Normalizes x-forwarded-host and x-forwarded-proto so sameOriginOnly checks the public origin.

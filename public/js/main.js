@@ -109,6 +109,21 @@ async function submitActiveDataset(doc, fetchFn, ctx) {
 }
 
 /**
+ * Submits a dataset with the given focus behavior.
+ * @param {Document} doc
+ * @param {typeof fetch} fetchFn
+ * @param {{ ui: NonNullable<ReturnType<typeof getControls>>; dataset: Record<string, unknown>; moveFocus: boolean }} opts
+ */
+function runDataset(doc, fetchFn, opts) {
+  return submitActiveDataset(doc, fetchFn, {
+    dataset: opts.dataset,
+    errorEl: opts.ui.errorEl,
+    statusEl: opts.ui.statusEl,
+    moveFocus: opts.moveFocus,
+  });
+}
+
+/**
  * Wires preset selection and form submission listeners for the simulator.
  * @param {Document} doc
  * @param {typeof fetch} fetchFn
@@ -118,31 +133,23 @@ async function submitActiveDataset(doc, fetchFn, ctx) {
 function wireSimulatorEvents(doc, fetchFn, ctx) {
   /** @type {Record<string, unknown> | null} */
   let active = ctx.presets[0] ? structuredClone(ctx.presets[0]) : null;
-  const run = (
-    /** @type {Record<string, unknown>} */ ds,
-    /** @type {boolean} */ moveFocus,
-  ) =>
-    submitActiveDataset(doc, fetchFn, {
-      dataset: ds,
-      errorEl: ctx.ui.errorEl,
-      statusEl: ctx.ui.statusEl,
-      moveFocus,
-    });
   ctx.ui.presetSelect.addEventListener('change', () => {
     const chosen = ctx.presets.find((p) => str(p['id']) === ctx.ui.presetSelect.value);
     if (chosen) {
       active = structuredClone(chosen);
       renderInventoryEditor(ctx.ui.editorEl, active);
-      void run(active, true);
+      void runDataset(doc, fetchFn, { ui: ctx.ui, dataset: active, moveFocus: true });
     }
   });
   ctx.ui.form.addEventListener('submit', (ev) => {
     ev.preventDefault();
-    if (active) void run(active, true);
+    if (active) {
+      void runDataset(doc, fetchFn, { ui: ctx.ui, dataset: active, moveFocus: true });
+    }
   });
   if (active) {
     renderInventoryEditor(ctx.ui.editorEl, active);
-    return run(active, false);
+    return runDataset(doc, fetchFn, { ui: ctx.ui, dataset: active, moveFocus: false });
   }
   return Promise.resolve();
 }

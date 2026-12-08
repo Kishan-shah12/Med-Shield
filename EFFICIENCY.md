@@ -10,6 +10,6 @@
 
 ## Measured Frontend Asset Budget (`npm run build`)
 - Zero external CDNs, zero third-party fonts, zero raster images (inline SVG only).
-- Measured across all `13` files in `public/`:
-  - **Raw size**: `43,105` bytes
-  - **Gzip-9 size**: `13,080` bytes (budget: `< 30,720` bytes, enforced by [architecture.test.ts](file:///Users/kishansah/Med%20Shield/test/conventions/architecture.test.ts))
+- Measured across all `18` files in `public/`:
+  - **Raw size**: `50,637` bytes
+  - **Gzip-9 size**: `16,182` bytes (budget: `< 30,720` bytes, enforced by [architecture.test.ts](file:///Users/kishansah/Med%20Shield/test/conventions/architecture.test.ts))

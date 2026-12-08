@@ -13,7 +13,6 @@ export function applyTheme(doc, toggleBtn, theme) {
   doc.documentElement.setAttribute('data-theme', theme);
   const isDark = theme === 'dark';
   toggleBtn.setAttribute('aria-pressed', String(isDark));
-  toggleBtn.textContent = isDark ? 'Light Theme' : 'Dark Theme';
   try {
     doc.defaultView?.localStorage.setItem('medshield-theme', theme);
   } catch {
