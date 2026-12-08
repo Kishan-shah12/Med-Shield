@@ -3,7 +3,7 @@
 MedShield enforces strict static analysis, modular SOLID architecture, and automated convention checks via `npm run check`.
 
 ## Static Analysis & Type Safety
-- **TypeScript ([tsconfig.json](file:///Users/kishansah/Med%20Shield/tsconfig.json))**: `strict: true`, `noUncheckedIndexedAccess: true`, `noPropertyAccessFromIndexSignature: true`, `checkJs: true` covering both backend TypeScript (`src/`, `api/`) and frontend ES modules (`public/js/`).
+- **TypeScript ([tsconfig.json](file:///Users/kishansah/Med%20Shield/tsconfig.json))**: `strict: true`, `noUncheckedIndexedAccess: true`, `noPropertyAccessFromIndexSignature: true`, `checkJs: true` covering both backend TypeScript (`src/`, `api/`, `scripts/`) and frontend ES modules (`public/js/`), with zero JSDoc `@type` assertions in frontend modules (using runtime type guards from [validate.js](file:///Users/kishansah/Med%20Shield/public/js/validate.js)).
 - **ESLint ([eslint.config.js](file:///Users/kishansah/Med%20Shield/eslint.config.js))**: `typescript-eslint` `strictTypeChecked` with `--max-warnings 0` and `noInlineConfig: true`.
   - Banned: `as` type assertions (`consistent-type-assertions: never`), `any` (`no-explicit-any`), non-null assertions (`no-non-null-assertion`), and `console` outside [logger.ts](file:///Users/kishansah/Med%20Shield/src/lib/logger.ts).
   - Complexity & size bounds: `max-lines: 120`, `max-lines-per-function: 30`, `complexity: 8`, `max-depth: 3`, `max-params: 3`.

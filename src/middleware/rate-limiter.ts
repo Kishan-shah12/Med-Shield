@@ -1,5 +1,5 @@
 /**
- * @file In-memory per-client fixed-window rate limiter middleware.
+ * @file Bounded in-memory per-client fixed-window rate limiter middleware.
  * @author Kishan Sah (Owner)
  */
 import type { MiddlewareHandler } from 'hono';
@@ -17,7 +17,10 @@ export interface RateLimitOptions {
   readonly maxRequests: number;
   readonly windowMs: number;
   readonly clock: Clock;
+  readonly maxBuckets?: number;
 }
+
+const DEFAULT_MAX_BUCKETS = 1000;
 
 function getClientKey(headers: Headers): string {
   const forwarded = headers.get('x-forwarded-for');
@@ -31,11 +34,28 @@ function getClientKey(headers: Headers): string {
   return headers.get('x-real-ip') ?? 'local-client';
 }
 
+function pruneOrEvict(
+  buckets: Map<string, Bucket>,
+  now: number,
+  maxBuckets: number,
+): void {
+  for (const [k, v] of buckets) {
+    if (now >= v.resetAtMs) {
+      buckets.delete(k);
+    }
+  }
+  while (buckets.size >= maxBuckets) {
+    const oldest = buckets.keys().next().value;
+    buckets.delete(String(oldest));
+  }
+}
+
 /**
- * Creates a Hono middleware enforcing per-client request rate limits.
+ * Creates a Hono middleware enforcing bounded per-client request rate limits.
  */
 export function rateLimiterMiddleware(options: RateLimitOptions): MiddlewareHandler {
   const buckets = new Map<string, Bucket>();
+  const maxBuckets = options.maxBuckets ?? DEFAULT_MAX_BUCKETS;
 
   return async (c, next) => {
     const key = getClientKey(c.req.raw.headers);
@@ -43,6 +63,7 @@ export function rateLimiterMiddleware(options: RateLimitOptions): MiddlewareHand
     const existing = buckets.get(key);
 
     if (!existing || now >= existing.resetAtMs) {
+      pruneOrEvict(buckets, now, maxBuckets);
       buckets.set(key, { count: 1, resetAtMs: now + options.windowMs });
       await next();
       return;

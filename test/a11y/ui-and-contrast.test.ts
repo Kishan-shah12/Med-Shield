@@ -80,6 +80,17 @@ function assertThemeContrast(name: string, t: Record<string, string>): void {
   expect(contrastRatio(req('border-ui'), req('bg-page'))).toBeGreaterThanOrEqual(3.0);
   expect(contrastRatio(req('border-ui'), req('bg-surface'))).toBeGreaterThanOrEqual(3.0);
   expect(contrastRatio(req('focus-ring'), req('bg-surface'))).toBeGreaterThanOrEqual(3.0);
+  for (const badgeBorder of [
+    'critical-border',
+    'warning-border',
+    'watch-border',
+    'healthy-border',
+  ]) {
+    expect(contrastRatio(req(badgeBorder), req('bg-surface'))).toBeGreaterThanOrEqual(
+      3.0,
+    );
+    expect(contrastRatio(req(badgeBorder), req('bg-muted'))).toBeGreaterThanOrEqual(3.0);
+  }
 }
 
 function loadHtmlIntoDocument(html: string): void {

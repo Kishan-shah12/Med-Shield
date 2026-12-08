@@ -31,6 +31,23 @@ export function asRecordArray(value) {
 }
 
 /**
+ * Filters an unknown value into an array of finite numbers.
+ * @param {unknown} value
+ * @returns {number[]}
+ */
+export function asNumberArray(value) {
+  if (!Array.isArray(value)) return [];
+  /** @type {number[]} */
+  const out = [];
+  for (const n of value) {
+    if (typeof n === 'number' && Number.isFinite(n)) {
+      out.push(n);
+    }
+  }
+  return out;
+}
+
+/**
  * Validates the presets API payload shape.
  * @param {unknown} data
  * @returns {boolean}

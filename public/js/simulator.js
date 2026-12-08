@@ -3,6 +3,7 @@
  * @author Kishan Sah (Owner)
  */
 import { clearNode, el, str } from './dom-helpers.js';
+import { asNumberArray, asRecordArray } from './validate.js';
 
 /**
  * Creates a labeled numeric input for a table cell.
@@ -12,7 +13,7 @@ import { clearNode, el, str } from './dom-helpers.js';
  * @returns {HTMLElement}
  */
 function createNumericInput(labelText, value, onChange) {
-  const input = /** @type {HTMLInputElement} */ (el('input'));
+  const input = document.createElement('input');
   input.type = 'number';
   input.min = '0';
   input.step = 'any';
@@ -42,7 +43,7 @@ function appendNumericCell(tr, spec) {
  * @param {string} med
  */
 function buildRowSpecs(row, fac, med) {
-  const hist = /** @type {readonly number[]} */ (row['dailyConsumptionHistory']);
+  const hist = asNumberArray(row['dailyConsumptionHistory']);
   return [
     {
       label: `${fac} ${med} current stock`,
@@ -116,9 +117,9 @@ function buildEditorThead() {
  */
 export function renderInventoryEditor(container, dataset) {
   clearNode(container);
-  const facs = /** @type {readonly Record<string, unknown>[]} */ (dataset['facilities']);
-  const meds = /** @type {readonly Record<string, unknown>[]} */ (dataset['medicines']);
-  const inv = /** @type {Record<string, unknown>[]} */ (dataset['inventory']);
+  const facs = asRecordArray(dataset['facilities']);
+  const meds = asRecordArray(dataset['medicines']);
+  const inv = asRecordArray(dataset['inventory']);
   const facNames = new Map(facs.map((f) => [str(f['id']), str(f['name'])]));
   const medNames = new Map(meds.map((m) => [str(m['id']), str(m['name'])]));
 

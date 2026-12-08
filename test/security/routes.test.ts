@@ -3,10 +3,11 @@
  * @author Kishan Sah (Owner)
  */
 import { describe, expect, it } from 'vitest';
-import edgeHandler from '../../api/index';
+import edgeHandler, { normalizeEdgeRequest } from '../../api/index';
 import { createApp } from '../../src/app';
 import { getSimulationPresets } from '../../src/config/presets';
 import { createFixedClock } from '../../src/lib/clock';
+import { rateLimiterMiddleware } from '../../src/middleware/rate-limiter';
 
 const BRIEF = getSimulationPresets()[0];
 
@@ -43,6 +44,25 @@ describe('HTTP Routes, Security Headers & Admission Gate', () => {
 
     const edgeHealth = await edgeHandler(new Request('http://localhost/api/health'));
     expect(edgeHealth.status).toBe(200);
+
+    const proxiedReq = normalizeEdgeRequest(
+      new Request('http://internal.edge/api/supply-plan', {
+        method: 'POST',
+        headers: {
+          'x-forwarded-host': 'medshield-chi.vercel.app',
+          'x-forwarded-proto': 'https',
+        },
+        body: '{}',
+      }),
+    );
+    expect(new URL(proxiedReq.url).origin).toBe('https://medshield-chi.vercel.app');
+
+    const fwdNoProto = normalizeEdgeRequest(
+      new Request('http://internal.edge/api/health', {
+        headers: { 'x-forwarded-host': 'medshield-chi.vercel.app' },
+      }),
+    );
+    expect(new URL(fwdNoProto.url).host).toBe('medshield-chi.vercel.app');
 
     const missing = await app.fetch(new Request('http://localhost/api/does-not-exist'));
     expect(missing.status).toBe(404);
@@ -209,5 +229,89 @@ describe('HTTP Routes, Security Headers & Admission Gate', () => {
     expect(r500.status).toBe(500);
     const body500: unknown = await r500.json();
     expect(body500).toEqual({ error: 'Internal server error' });
+  });
+
+  it('rejects 415/403 before spending rate-limit budget and bounds rate-limiter buckets', async () => {
+    const gatedApp = createApp({ clock, rateLimitMax: 1 });
+    // Rejected 415 and 403 requests must NOT consume the 1-request rate-limit budget
+    const bad415 = await gatedApp.fetch(
+      new Request('http://localhost/api/supply-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain', 'x-forwarded-for': '8.8.8.8' },
+        body: '{}',
+      }),
+    );
+    expect(bad415.status).toBe(415);
+
+    const bad403 = await gatedApp.fetch(
+      jsonRequest(
+        '/api/supply-plan',
+        {},
+        { Origin: 'https://evil.test', 'x-forwarded-for': '8.8.8.8' },
+      ),
+    );
+    expect(bad403.status).toBe(403);
+
+    const valid200 = await gatedApp.fetch(
+      jsonRequest(
+        '/api/supply-plan',
+        {
+          facilities: BRIEF?.facilities,
+          medicines: BRIEF?.medicines,
+          inventory: BRIEF?.inventory,
+        },
+        { 'x-forwarded-for': '8.8.8.8' },
+      ),
+    );
+    expect(valid200.status).toBe(200);
+
+    // Bounded maxBuckets eviction & expired bucket pruning
+    let now = 1000;
+    const mClock = {
+      nowMs: () => now,
+      todayIsoDate: () => '2026-12-01',
+      addDaysIso: () => '2026-12-01',
+    };
+    const { Hono } = await import('hono');
+    const mini = new Hono();
+    mini.use(
+      '*',
+      rateLimiterMiddleware({
+        maxRequests: 2,
+        windowMs: 100,
+        clock: mClock,
+        maxBuckets: 2,
+      }),
+    );
+    mini.get('/', (c) => c.text('ok'));
+    expect(
+      (
+        await mini.fetch(
+          new Request('http://localhost/', { headers: { 'x-real-ip': 'ip1' } }),
+        )
+      ).status,
+    ).toBe(200);
+    expect(
+      (
+        await mini.fetch(
+          new Request('http://localhost/', { headers: { 'x-real-ip': 'ip2' } }),
+        )
+      ).status,
+    ).toBe(200);
+    expect(
+      (
+        await mini.fetch(
+          new Request('http://localhost/', { headers: { 'x-real-ip': 'ip3' } }),
+        )
+      ).status,
+    ).toBe(200);
+    now = 1200;
+    expect(
+      (
+        await mini.fetch(
+          new Request('http://localhost/', { headers: { 'x-real-ip': 'ip4' } }),
+        )
+      ).status,
+    ).toBe(200);
   });
 });

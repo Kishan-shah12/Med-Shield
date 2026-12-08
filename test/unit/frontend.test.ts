@@ -18,6 +18,7 @@ import { renderExpiryCards } from '../../public/js/render-sections.js';
 import { renderInventoryEditor } from '../../public/js/simulator.js';
 import { initThemeToggle } from '../../public/js/theme.js';
 import {
+  asNumberArray,
   asRecord,
   asRecordArray,
   isDecisionBriefing,
@@ -54,6 +55,8 @@ describe('Frontend Modules 100% Edge Coverage', () => {
 
     expect(asRecord(null)).toEqual({});
     expect(asRecordArray(null)).toEqual([]);
+    expect(asNumberArray(null)).toEqual([]);
+    expect(asNumberArray([1, 'bad', Number.NaN, 2])).toEqual([1, 2]);
     expect(isPresetsResponse(null)).toBe(false);
     expect(isSupplyPlanResponse(null)).toBe(false);
     expect(isDecisionBriefing(null)).toBe(false);

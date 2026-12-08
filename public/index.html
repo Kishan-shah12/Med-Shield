@@ -74,8 +74,11 @@
                   name="notes"
                   type="text"
                   maxlength="400"
-                  placeholder="e.g., Monsoon road closure on North route"
+                  aria-describedby="notes-hint"
                 />
+                <p id="notes-hint" class="hint">
+                  Example: Monsoon road closure on North route
+                </p>
               </div>
               <button id="run-plan-btn" type="submit" class="btn btn-primary">
                 Run Supply Intelligence
@@ -93,33 +96,41 @@
         <p id="status-region" class="status-line" role="status" aria-live="polite"></p>
       </section>
 
+      <nav aria-label="Sections of your supply plan" class="section-nav">
+        <a href="#stockout-heading">Stockout Intelligence</a>
+        <a href="#expiry-heading">Expiry Intelligence</a>
+        <a href="#redistribution-heading">Resource Redistribution</a>
+        <a href="#procurement-heading">Procurement Planning</a>
+        <a href="#ai-heading">AI Decision Intelligence</a>
+      </nav>
+
       <section class="panel" aria-labelledby="kpi-heading">
         <h2 id="kpi-heading" tabindex="-1">Network Readiness Overview</h2>
         <div id="kpi-grid" class="kpi-grid"></div>
       </section>
 
       <section class="panel" aria-labelledby="stockout-heading">
-        <h2 id="stockout-heading">Predictive Stockout Intelligence</h2>
+        <h2 id="stockout-heading" tabindex="-1">Predictive Stockout Intelligence</h2>
         <div id="stockout-container" class="table-wrap"></div>
       </section>
 
       <section class="panel" aria-labelledby="expiry-heading">
-        <h2 id="expiry-heading">Medicine Expiry Intelligence</h2>
+        <h2 id="expiry-heading" tabindex="-1">Medicine Expiry Intelligence</h2>
         <div id="expiry-container" class="card-grid"></div>
       </section>
 
       <section class="panel" aria-labelledby="redistribution-heading">
-        <h2 id="redistribution-heading">Smart Resource Redistribution</h2>
+        <h2 id="redistribution-heading" tabindex="-1">Smart Resource Redistribution</h2>
         <div id="redistribution-container" class="card-grid"></div>
       </section>
 
       <section class="panel" aria-labelledby="procurement-heading">
-        <h2 id="procurement-heading">Intelligent Procurement Planning</h2>
+        <h2 id="procurement-heading" tabindex="-1">Intelligent Procurement Planning</h2>
         <div id="procurement-container" class="card-grid"></div>
       </section>
 
       <section class="panel" aria-labelledby="ai-heading">
-        <h2 id="ai-heading">AI Decision Intelligence</h2>
+        <h2 id="ai-heading" tabindex="-1">AI Decision Intelligence</h2>
         <div id="ai-container" class="card" aria-live="polite">
           <p>Run Supply Intelligence to generate an explanation and action briefing.</p>
         </div>
